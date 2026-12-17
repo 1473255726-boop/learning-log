@@ -1,4 +1,4 @@
-﻿#Requires -Version 5.1
+#Requires -Version 5.1
 [CmdletBinding()]
 param(
     [switch]$Open
@@ -9,7 +9,7 @@ $repo = Split-Path -Parent $PSScriptRoot
 $today = Get-Date -Format 'yyyy-MM-dd'
 
 $noteDir  = Join-Path $repo 'notes'
-$codeDir  = Join-Path $repo "python\$today"
+$codeDir  = $repo
 $notePath = Join-Path $noteDir "$today.md"
 $template = Join-Path $repo 'templates\daily.md'
 
@@ -28,11 +28,11 @@ if (-not (Test-Path $notePath)) {
     Write-Host "[..] 今天已有日记：notes\$today.md" -ForegroundColor Yellow
 }
 
-Write-Host "[OK] 代码目录：python\$today\" -ForegroundColor Green
+Write-Host "[OK] 代码目录：$codeDir" -ForegroundColor Green
 Write-Host ""
 Write-Host "今天要做的：" -ForegroundColor Cyan
 Write-Host "  1. 打开 notes\$today.md 写学习日志"
-Write-Host "  2. 在 python\$today\ 里写代码"
+Write-Host "  2. 直接在 $codeDir 里新建 .py 文件写代码"
 Write-Host "     learn_01_xxx.py      跟教程写的"
 Write-Host "     exercise_01_xxx.py   练习题"
 Write-Host ""
